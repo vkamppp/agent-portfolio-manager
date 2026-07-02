@@ -1,0 +1,40 @@
+# Base Portfolio Agent — Default Configuration
+# Copy to config/local.yaml and customize for your setup
+
+agent:
+  check_interval_seconds: 300    # 5 minutes between checks
+  dry_run: true                  # Start in dry-run mode for safety
+  mcp_mode: false
+
+portfolio:
+  wallet_address: ""             # Your Base Account wallet address
+  chain: "base"
+
+strategy:
+  name: "target_allocation"
+  rebalance_threshold: 0.05      # 5% drift triggers rebalance
+  min_trade_usd: 10.0
+
+  # Fixed target allocation (weights must sum to 1.0)
+  target_allocation:
+    weights:
+      ETH: 0.40
+      USDC: 0.30
+      cbETH: 0.20
+      DAI: 0.10
+
+risk:
+  max_slippage: 0.005            # 0.5% max slippage per trade
+  max_gas_price_gwei: 5.0        # Skip rebalance if gas > 5 gwei
+  max_single_trade_usd: 10000.0  # Max $10k per trade
+  circuit_breaker_loss_pct: 0.10 # Halt if portfolio drops 10%
+
+protocols:
+  rpc_url: "https://mainnet.base.org"
+  chain_id: 8453
+  addresses:
+    aerodrome_router: "0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43"
+    uniswap_v3_router: "0x2626664c2603336E57B271c5C0b26F421741e481"
+    uniswap_v3_quoter: "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a"
+    morpho_blue: "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb"
+    moonwell_comptroller: "0xfBb21d0380bEE3312B33c4353c8936a0F13EF26C"
