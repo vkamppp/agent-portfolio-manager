@@ -1,0 +1,24 @@
+# Risk Parity Strategy — equal risk contribution
+# Adjusts weights based on asset volatility
+
+agent:
+  check_interval_seconds: 1800   # 30 minutes
+  dry_run: false
+
+strategy:
+  name: "risk_parity"
+  rebalance_threshold: 0.05
+  min_trade_usd: 25.0
+
+  target_allocation:
+    weights:
+      ETH: 0.30
+      USDC: 0.30
+      cbETH: 0.25
+      DAI: 0.15
+
+risk:
+  max_slippage: 0.005
+  max_gas_price_gwei: 5.0
+  max_single_trade_usd: 10000.0
+  circuit_breaker_loss_pct: 0.10
